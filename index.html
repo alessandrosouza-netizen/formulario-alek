@@ -1,0 +1,54 @@
+
+<div style="max-width: 480px; margin: 2rem auto; background: #e8e8e8; border: 0.5px solid #c0c0c0; border-radius: var(--border-radius-lg); padding: 2rem;">
+  <h2 style="font-size: 18px; font-weight: 500; margin: 0 0 1.5rem; color: #2c2c2a;">Dados pessoais</h2>
+
+  <div style="display: flex; flex-direction: column; gap: 1rem;">
+    <div>
+      <label style="display: block; font-size: 13px; color: #5f5e5a; margin-bottom: 4px;">Nome</label>
+      <input type="text" placeholder="Ex: João" style="width: 100%; box-sizing: border-box; background: #f4f4f2; border-color: #b4b2a9;" />
+    </div>
+
+    <div>
+      <label style="display: block; font-size: 13px; color: #5f5e5a; margin-bottom: 4px;">Segundo nome</label>
+      <input type="text" placeholder="Ex: Silva" style="width: 100%; box-sizing: border-box; background: #f4f4f2; border-color: #b4b2a9;" />
+    </div>
+
+    <div>
+      <label style="display: block; font-size: 13px; color: #5f5e5a; margin-bottom: 4px;">E-mail</label>
+      <input type="email" placeholder="Ex: joao@email.com" style="width: 100%; box-sizing: border-box; background: #f4f4f2; border-color: #b4b2a9;" />
+    </div>
+
+    <div>
+      <label style="display: block; font-size: 13px; color: #5f5e5a; margin-bottom: 4px;">Data de aniversário</label>
+      <input type="date" style="width: 100%; box-sizing: border-box; background: #f4f4f2; border-color: #b4b2a9;" />
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 12px; margin-top: 1.75rem;">
+    <button onclick="handleCancel()" style="flex: 1; background: #d3d1c7; border-color: #b4b2a9; color: #2c2c2a;">Cancelar</button>
+    <button onclick="handleSubmit()" style="flex: 1; background: #444441; color: #f1efe8; border-color: #444441;">Enviar</button>
+  </div>
+
+  <p id="msg" style="font-size: 13px; text-align: center; margin-top: 1rem; min-height: 18px; color: #5f5e5a;"></p>
+</div>
+
+<script>
+function handleSubmit() {
+  const inputs = document.querySelectorAll('input');
+  const allFilled = Array.from(inputs).every(i => i.value.trim() !== '');
+  const msg = document.getElementById('msg');
+  if (!allFilled) {
+    msg.style.color = '#a32d2d';
+    msg.textContent = 'Por favor, preencha todos os campos.';
+    return;
+  }
+  msg.style.color = '#3b6d11';
+  msg.textContent = 'Formulário enviado com sucesso!';
+  inputs.forEach(i => i.value = '');
+}
+
+function handleCancel() {
+  document.querySelectorAll('input').forEach(i => i.value = '');
+  document.getElementById('msg').textContent = '';
+}
+</script>
